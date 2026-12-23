@@ -7,6 +7,7 @@ const files = {
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/art.js': ['art.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/firebase-config.js': ['firebase-config.js', 'text/javascript; charset=utf-8'],
   '/mask.svg': ['mask.svg', 'image/svg+xml']
 };
 http.createServer((req, res) => {
