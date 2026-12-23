@@ -1,0 +1,167 @@
+The whole app is whimsy garden/nature/fantasy themed. The icon is a venetian mask of a full face that is dramatically half sad face, half happy face. The sad part consists of light shades of blue and gray, the happy part is red and pink. When I click the icon, there are buttons of different tabs on the top that has a cute font. The options are: Terrarium, Sanity Audit, Tinker.
+The Terrarium has 1 inch squares. The squares each have icons taking up most of the space that represents each emotion according to their names. The emotion labels are absurd rather than formal emotion names like "grief" or "boredom". The labels: 
+1. Main Character Energy (Confidence / Empowerment) — Sunbeams piercing through the canopy with golden sparkles.
+2. Ferally Happy (Euphoria / Elation) — A tiny raccoon doing zoomies through the ferns.
+3. Chaotic Good (Playfulness / Mischievous Joy) — A hyperactive cluster of glowing neon mushrooms.
+4. Unhinged Productivity (Hyperfocus / Manic Motivation) — Rapidly growing tangled vines and blooming wildflowers.
+5. Sparkly Delulu (Optimism / Daydreaming) — Iridescent fairy-ring mushrooms with floating glitter spores.
+6. Sunbeam Cat (Contentment / Bliss) — A warm patch of sunlight hitting a soft bed of clover.
+7. Sleepy Houseplant (Calm / Fatigue) — A lush, drooping fern misted with gentle water droplets.
+8. Sentient Pebble (Apathy / Emotional Neutrality) — A smooth, unbothered rock covered in soft velvet moss.
+9. Goblin Mode (Self-Indulgence / Sloth) — A cozy pile of twigs, shiny bottlecaps, and a lurking toad.
+10. Smooth Brain (Mental Exhaustion / Brain Fog) — A single, perfectly round, shiny mushroom with zero thoughts.
+11. Buffered / Loading (Confusion / Indecision) — A snail slowly sliding across a wet leaf.
+12. Cryptid Sighting (Social Withdrawal / Introversion) — A pair of glowing eyes peeking out from behind a bush.
+13. Iced Coffee Vibration (Jittery Anxiety / Restlessness) — Buzzing fireflies zooming around at 100 mph.
+14. Existential Noodle (Dread / Existential Anxiety) — A wiggly, translucent white mushroom swaying in the mist.
+15. Soggy Toast (Sadness / Defeat) — A tiny personal raincloud drizzling directly over one sad sprout.
+16. Victorian Ghost (Melancholy / Nostalgia) — A spooky, drifting patch of low-lying swamp fog.
+17. Dumpster Fire (Cozy) (Acceptance of Chaos / Gallows Humor) — A tiny glowing ember flickering under a mossy log.
+18. Drama Llama (Frustration / Overreaction) — A sudden, overly theatrical miniature thunderstorm with tiny lightning.
+19. Swamp Creature (Irritability / Grumpiness) — A muddy puddle with a grumpy bullfrog staring into the void.
+20. Battery at 1% (Burnout / Depletion) — A wilting clover curled up for the night.
+Inside each of those labelled squares, there's a cute plus sign to make new pages for new days. The pages are lined and based on the emotions they clicked with a title section and date section on top of the page. For example:  
+For sad days, rain soaked pages that are damp, wrinkled notebook paper where water droplets occasionally plop onto the screen, making the blue fountain-pen ink bleed slightly around the edges and saving it folds it into a tiny paper boat that floats away into a terrarium puddle.
+For Dumpster Fire typa days, charred, ember-glowing paper with smoky edges and tiny floating ash particles which includes a optional "Incinerate" toggle—if the user wants to vent and immediately destroy the note, hitting save burns it into ashes that fertilize the terrarium soil. Let the font style shift based on the emotion they clicked: sparkly letters for Main Character Energy, wobbly letters for Iced Coffee Vibration or smudged charcoal for Swamp Creature and so on. Add subtle sound effects (corking a bottle, gentle chimes, rain sounds) and haptic feedback when logging a mood.
+There's also a stamp options of a couple of tiny ink icons onto the corner of their note (like a tiny frog, a mushroom, a leaf, etc.) to punctuate the story. Right underneath the writing space, place a chunky retro cassette so they can attach their 3-second scream, laugh or rain sound directly onto the note like a piece of tape. 
+In the "Sanity Audit" tab, it's a monthly report for the emotions they had. Each day of the month is a tree pot that will have different plants or effects around each pot. Good days sprout glowing mushrooms, ferns, and fireflies; gloomy days bring gentle rainclouds, moss, and tiny frogs. Users can pinch-to-zoom, pan around, and tap any day's object to inspect that day's memory. When they toggle the cursor over those said objects, the title of their writing pops up. And clicking the title will unfold the whole note. Top bar of that tab will have just the current month in a playful bubbly font or hand-drawn font, plus a toggle to switch between Zoomed-Out Year View and Current Month View. At the end of each month, generate a silly forecast or tarot-style card summarizing their vibe (e.g., "70% chance of overthinking, with scattered bursts of iced coffee"). If a user forgets to log a day, instead of leaving an ugly blank space, fill it with a "Fog of War" cloud or a "Memory Lost to the Void" dust. Lists their rarest mood of the month as magical plants. Passive-Aggressive / Dramatic Mascot: Include a tiny, opinionated companion (like a judgmental cat, a dramatic Victorian ghost, or a sentient pebble) that makes one-line comments based on your streak ("Three 'Meh' days in a row? Riveting character development."). Let users export their completed year as a printable poster or an animated time-lapse watching the year grow from January 1 to December 31. 
+
+In the "Tinker" tab, Build the "Tinker" (Settings) tab for a whimsical, chaotic-nature annual emotion tracker app centered around a living terrarium. 
+
+### Visual & UI Aesthetic
+- **Theme:** Overgrown potting shed / feral woodland workbench. Use earthy moss greens, warm wood/bark textures, parchment backgrounds, and slightly crooked, hand-drawn borders.
+- **Tactile Controls:** Replace standard switches and sliders with playful, tactile equivalents (e.g., brass toggle levers, vine-wrapped sliders, wax-seal checkboxes, and wooden stamp buttons).
+- **Micro-Interactions:** Add subtle sound effects (wooden clicks, rustling leaves, soft chimes) and light haptic feedback when toggling settings.
+
+### Sections & Features to Include
+
+1. **Creature Controls (Daily Reminders & Notifications)**
+   - **Check-In Nudge Toggle:** Enable/disable daily reminders.
+   - **Time Picker:** Styled like a mossy sundial or pocket watch to pick reminder time.
+   - **Mascot Tone Selector:** Choose how the dramatic companion (e.g., sentient pebble/judgmental toad) sends notifications:
+     - *Gentle Fern* (Cozy & encouraging)
+     - *Sassy Toad* (Playful roasts & mild guilt-trips)
+     - *Unhinged Goblin* (Chaotic & dramatic)
+
+2. **Terrarium Atmosphere (Audio, Haptics & Visuals)**
+   - **Ambient Soundscape Slider:** Adjust background terrarium audio (gentle rain, crickets, wind in leaves).
+   - **Tactile SFX Toggle:** Enable/disable cork pops, paper rustles, and quill-scratching typing sounds.
+   - **Haptic Feedback Toggle:** Enable/disable subtle vibrations on check-ins and mascot taps.
+   - **Canvas Density / Motion Toggle:** Option to reduce floating fireflies, fog animations, and swaying ferns for battery saving or motion sensitivity.
+
+3. **The Specimen Cabinet (Customizing Emotions & Mascot)**
+   - **Favorite Moods Pinboard:** Let users select and reorder their top 6–8 absurd emotions (e.g., *Goblin Mode*, *Existential Noodle*, *Main Character Energy*) to appear first in the daily check-in drawer.
+   - **Mascot Wardrobe / Companion Swap:** Switch between unlocked terrarium companions (e.g., Sentient Pebble, Judgmental Bullfrog, Dramatic Victorian Ghost) or equip silly hats/accessories earned from streaks.
+   - **Writing Surface Toggle:** Option to keep dynamic emotion-based writing surfaces (burned paper, foggy glass, wet diary page) or lock a single favorite texture.
+
+4. **The Seed Vault (Data, Backup & Privacy)**
+   - **App Lock (Mossy Padlock):** Toggle FaceID / TouchID / PIN protection to keep private fortune-cookie notes and 3-second audio snippets secure.
+   - **Cloud & Local Backup:** Buttons to sync/export a full backup file (`.json` or `.zip` including 3-second voice notes) and import/restore past terrariums.
+   - **Time-Lapse & Poster Studio Shortcut:** Quick button to jump to the year-end wallpaper/poster generator.
+   - **Compost Everything (Danger Zone):** A dramatic, multi-step confirmation button (styled with a tiny skull and warning vines) to wipe all data and reset the terrarium.
+
+5. **Field Notes & Credits (App Info)**
+   - **Bug Report / "Found a Weird Beetle":** A playful feedback button.
+   - **Privacy Policy ("Swamp Oath"):** Plain-English, whimsical summary of how user notes and audio stay private on their device.
+   - **App Version & Credits:** Display version number styled like a botanical specimen tag (e.g., *Specimen v1.0.4 — Grown with chaos*).
+
+
+Save it in your memory: always show me the percentage of the work you've completed and how much time you need more.
+
+
+# Master App Prompt: Whimsical Garden/Fantasy Emotion Tracker
+
+Build a whimsical, garden/nature/fantasy-themed annual emotion tracker app.
+
+## 1. App Identity, Navigation & Global Aesthetic
+- **App Icon:** A full-face Venetian mask dramatically split down the middle—half sad face (light shades of blue and gray) and half happy face (shades of red and pink).
+- **Entry & Top Navigation:** Clicking the app icon opens the main interface featuring a cute, playful top tab bar with three options: **Terrarium**, **Sanity Audit**, and **Tinker**.
+- **Global Theme:** Overgrown potting shed, enchanted garden, and feral woodland fantasy. Use earthy moss greens, warm wood/bark textures, parchment backgrounds, hand-drawn borders, subtle sound effects (wooden clicks, rustling leaves, cork pops, chimes), and light haptic feedback across all interactions.
+
+---
+
+## 2. Tab 1: "Terrarium" (Mood Grid & Interactive Story Pages)
+- **Layout:** A grid of 1-inch tactile squares. Each square is dominated by an illustrative icon representing one of 20 absurd emotions, with the absurd label displayed alongside tiny muted subtext showing its formal emotion equivalent.
+- **The 20 Absurd Emotion Squares:**
+  1. **Main Character Energy** *(Confidence / Empowerment)* — Sunbeams piercing through the canopy with golden sparkles.
+  2. **Ferally Happy** *(Euphoria / Elation)* — A tiny raccoon doing zoomies through the ferns.
+  3. **Chaotic Good** *(Playfulness / Mischievous Joy)* — A hyperactive cluster of glowing neon mushrooms.
+  4. **Unhinged Productivity** *(Hyperfocus / Manic Motivation)* — Rapidly growing tangled vines and blooming wildflowers.
+  5. **Sparkly Delulu** *(Optimism / Daydreaming)* — Iridescent fairy-ring mushrooms with floating glitter spores.
+  6. **Sunbeam Cat** *(Contentment / Bliss)* — A warm patch of sunlight hitting a soft bed of clover.
+  7. **Sleepy Houseplant** *(Calm / Fatigue)* — A lush, drooping fern misted with gentle water droplets.
+  8. **Sentient Pebble** *(Apathy / Emotional Neutrality)* — A smooth, unbothered rock covered in soft velvet moss.
+  9. **Goblin Mode** *(Self-Indulgence / Sloth)* — A cozy pile of twigs, shiny bottlecaps, and a lurking toad.
+  10. **Smooth Brain** *(Mental Exhaustion / Brain Fog)* — A single, perfectly round, shiny mushroom with zero thoughts.
+  11. **Buffered / Loading** *(Confusion / Indecision)* — A snail slowly sliding across a wet leaf.
+  12. **Cryptid Sighting** *(Social Withdrawal / Introversion)* — A pair of glowing eyes peeking out from behind a bush.
+  13. **Iced Coffee Vibration** *(Jittery Anxiety / Restlessness)* — Buzzing fireflies zooming around at 100 mph.
+  14. **Existential Noodle** *(Dread / Existential Anxiety)* — A wiggly, translucent white mushroom swaying in the mist.
+  15. **Soggy Toast** *(Sadness / Defeat)* — A tiny personal raincloud drizzling directly over one sad sprout.
+  16. **Victorian Ghost** *(Melancholy / Nostalgia)* — A spooky, drifting patch of low-lying swamp fog.
+  17. **Dumpster Fire (Cozy)** *(Acceptance of Chaos / Gallows Humor)* — A tiny glowing ember flickering under a mossy log.
+  18. **Drama Llama** *(Frustration / Overreaction)* — A sudden, overly theatrical miniature thunderstorm with tiny lightning.
+  19. **Swamp Creature** *(Irritability / Grumpiness)* — A muddy puddle with a grumpy bullfrog staring into the void.
+  20. **Battery at 1%** *(Burnout / Depletion)* — A wilting clover curled up for the night.
+
+- **Creating a Daily Entry:**
+  - Inside each emotion square is a cute `+` button to create a new dated story page for the day.
+  - **Page Structure:** Lined writing space with dedicated **Title** and **Date** fields at the top.
+  - **Dynamic Emotion-Based Paper & Typography:**
+    - *Gloomy/Sad Moods (e.g., Soggy Toast, Swamp Creature):* Damp, wrinkled, rain-soaked notebook paper where water droplets occasionally plop onto the screen, making blue fountain-pen ink bleed slightly. Saving folds the note into a tiny paper boat that floats into a terrarium puddle.
+    - *Chaotic/Fiery Moods (e.g., Dumpster Fire, Drama Llama):* Charred, ember-glowing paper with smoky edges and floating ash particles. Includes an optional **"Incinerate"** toggle—if active, hitting save burns the note into ashes that fertilize the soil instead of keeping it.
+    - *High-Energy/Whimsical Moods (e.g., Main Character Energy, Sparkly Delulu):* Sunlit gold-trimmed parchment or iridescent leaf paper.
+    - *Neutral/Weird Moods (e.g., Sentient Pebble, Smooth Brain):* Birch bark carving, river stone, or foggy windowpane.
+    - **Dynamic Fonts:** Shift font styling automatically per emotion (e.g., sparkly letters for *Main Character Energy*, jittery/wobbly letters for *Iced Coffee Vibration*, smudged charcoal for *Swamp Creature*).
+  - **Corner Ink Stamps:** Provide a stamp palette of tiny ink icons (frog, mushroom, leaf, lightning bolt, skull, coffee cup) that users can stamp onto the corners of their note.
+  - **3-Second Cassette Recorder:** Directly underneath the writing area, place a chunky retro cassette tape player/recorder allowing users to attach a 3-second audio clip (scream, sigh, laugh, ambient rain) to the note like a piece of tape.
+
+---
+
+## 3. Tab 2: "Sanity Audit" (Visual Garden Calendar & Reports)
+- **Top Bar:** Displays the current month in a playful, bubbly hand-drawn font alongside a view toggle to switch between **Current Month View** and **Zoomed-Out Year View**.
+- **Interactive Tree-Pot Canvas:**
+  - Each day of the month is represented as an individual **tree pot** on an interactive, pinch-to-zoom and pannable garden canvas.
+  - **Visual Growth:** Good days sprout glowing mushrooms, ferns, and fireflies around the pot; gloomy days bring gentle rainclouds, moss, and tiny frogs.
+  - **Missed Days:** Unlogged days do not appear blank; they are covered by a *"Fog of War"* cloud or *"Memory Lost to the Void"* dust bunnies.
+  - **Hover & Tap Inspection:** Hovering/toggling the cursor over a day's pot/plant pops up the **Title** of that day's writing; clicking the title unfolds the full lined story page and cassette audio.
+- **Dramatic Mascot:** Include a tiny, opinionated companion on the canvas (e.g., a sentient pebble, judgmental cat, or Victorian ghost) that delivers passive-aggressive or dramatic one-line roasts based on the user's current streak (e.g., *"Three 'Meh' days in a row? Riveting character development."*).
+- **Monthly & Yearly Payoffs:**
+  - **Monthly Vibe Forecast / Tarot Card:** At the end of each month, generate a silly weather forecast or tarot-style summary card (e.g., *"70% chance of overthinking, with scattered bursts of iced coffee"*).
+  - **Rarest Mood Showcase:** Highlight the user's rarest mood of the month rendered as special **magical plants**.
+  - **Year-End Export:** Allow users to export their completed year as a high-resolution **printable poster** or an **animated time-lapse** watching the garden grow from January 1 to December 31.
+
+---
+
+## 4. Tab 3: "Tinker" (Settings)
+- **Visual & UI Aesthetic:** Overgrown potting shed / feral woodland workbench with brass toggle levers, vine-wrapped sliders, wax-seal checkboxes, and wooden stamp buttons.
+- **Sections & Features:**
+  1. **Creature Controls (Notifications):**
+     - *Check-In Nudge Toggle* (daily reminders).
+     - *Time Picker* styled like a mossy sundial or pocket watch.
+     - *Mascot Tone Selector:* **Gentle Fern** (cozy), **Sassy Toad** (roasts), or **Unhinged Goblin** (chaotic).
+  2. **Terrarium Atmosphere (Audio, Haptics & Visuals):**
+     - *Ambient Soundscape Slider* (rain, crickets, wind).
+     - *Tactile SFX Toggle* (cork pops, paper rustles, quill scratches).
+     - *Haptic Feedback Toggle*.
+     - *Canvas Density / Motion Toggle* (reduce fireflies/fog animations for battery/motion comfort).
+  3. **The Specimen Cabinet (Customization):**
+     - *Favorite Moods Pinboard* (pin/reorder top 6–8 moods).
+     - *Mascot Wardrobe / Companion Swap* (switch unlocked companions and streak-earned hats).
+     - *Writing Surface Toggle* (keep emotion-based paper skins or lock a single favorite texture).
+  4. **The Seed Vault (Data, Backup & Privacy):**
+     - *App Lock (Mossy Padlock)* (FaceID / TouchID / PIN).
+     - *Cloud & Local Backup* (export/import `.json` or `.zip` including 3-second voice notes).
+     - *Time-Lapse & Poster Studio Shortcut*.
+     - *Compost Everything (Danger Zone)* (multi-step confirmation with skull/vines to wipe all data).
+  5. **Field Notes & Credits (App Info):**
+     - *Bug Report / "Found a Weird Beetle"*.
+     - *Privacy Policy ("Swamp Oath")*.
+     - *App Version & Credits* styled as a botanical specimen tag (e.g., *Specimen v1.0.4 — Grown with chaos*).
+
+---
+
+## 5. Mandatory Execution & Progress Reporting Rule
+- **IMPORTANT SYSTEM INSTRUCTION:** In every single response while building or updating this app, you must explicitly display:
+  1. The exact **percentage of the total work completed** so far (e.g., `Progress: 35%`).
+  2. An estimate of **how much time you need remaining** to finish the rest of the build.
