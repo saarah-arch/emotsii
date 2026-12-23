@@ -1,5 +1,10 @@
+import { signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
+import { auth, provider } from "./firebase-config.js";
+
 (() => {
   'use strict';
+  let currentUser = null;
+
   const moods = [
     ['Main Character Energy','Confidence / Empowerment','gold'],
     ['Ferally Happy','Euphoria / Elation','gold'],
@@ -39,6 +44,12 @@
   try {const saved=JSON.parse(localStorage.getItem(key));if(saved && Array.isArray(saved.entries))data={entries:saved.entries,settings:{...defaults,...saved.settings}};}catch(e){}
   let tab='Terrarium', view='month', year=new Date().getFullYear(), month=new Date().getMonth(), zoom=1, editing=null, recorder=null, stream=null, audioContext=null, ambientNode=null, lastNudge='';
   const app=document.getElementById('app'), overlay=document.getElementById('overlay');
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    render();
+  });
+
   function persist(){try{localStorage.setItem(key,JSON.stringify(data));return true;}catch(e){toast('Storage is full. Export a backup before adding more audio.');return false;}}
   let toastTimer;
   function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000);}
@@ -57,7 +68,11 @@
     }catch(e){}
   }
   function header(){
-    return `<header class="topbar"><div class="top-inner"><div class="brand"><img src="mask.svg" alt=""><div><div class="brand-name">Mossbound</div><small>Emotion garden</small></div></div><nav class="tabs" aria-label="Main navigation">${[['Terrarium','leaf'],['Sanity Audit','calendar'],['Tinker','tools']].map(([n,i])=>`<button class="tab ${tab===n?'active':''}" data-action="tab" data-value="${n}" ${tab===n?'aria-current="page"':''}>${icon(i)}${n}</button>`).join('')}</nav></div></header>`;
+    const authBtn = currentUser
+      ? `<button class="btn" data-action="logout" title="${esc(currentUser.email)}">Sign out (${esc(currentUser.displayName?.split(' ')[0] || 'Gardener')})</button>`
+      : `<button class="btn primary" data-action="login">Sign in</button>`;
+
+    return `<header class="topbar"><div class="top-inner"><div class="brand"><img src="mask.svg" alt=""><div><div class="brand-name">Mossbound</div><small>Emotion garden</small></div></div><nav class="tabs" aria-label="Main navigation">${[['Terrarium','leaf'],['Sanity Audit','calendar'],['Tinker','tools']].map(([n,i])=>`<button class="tab ${tab===n?'active':''}" data-action="tab" data-value="${n}" ${tab===n?'aria-current="page"':''}>${icon(i)}${n}</button>`).join('')}${authBtn}</nav></div></header>`;
   }
   function terrarium(){
     return `<section class="hero"><div class="hero-copy"><div class="eyebrow">Personal field journal</div><h1>Your emotion garden</h1><p>Every feeling is a little specimen. Pick one and let your story take root.</p></div>${Art.hero()}</section>
@@ -290,6 +305,16 @@
     const action=b.dataset.action,v=b.dataset.value;
     feedback();
     switch(action){
+      case 'login':
+        signInWithPopup(auth, provider)
+          .then(res => toast(`Welcome to the garden, ${res.user.displayName}!`))
+          .catch(err => { console.error(err); toast('Sign-in failed. Check console.'); });
+        break;
+      case 'logout':
+        signOut(auth)
+          .then(() => toast('Signed out.'))
+          .catch(err => console.error(err));
+        break;
       case 'tab':tab=v;close();render();window.scrollTo(0,0);break;
       case 'new':editor(Number(v));break;
       case 'close':close();break;
