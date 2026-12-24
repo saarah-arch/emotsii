@@ -1,5 +1,4 @@
-import { signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js";
-import { auth, provider } from "./firebase-config.js";
+import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
 
 (() => {
   'use strict';
@@ -170,6 +169,7 @@ import { auth, provider } from "./firebase-config.js";
       <div class="setting-row"><span>App lock<small>Device authentication is unavailable in this web version.</small></span></div>
       <div class="setting-row">Compost everything <button class="btn danger" data-action="wipe">Compost</button></div></section>
       <section class="panel setting-panel"><h2>Field Notes & Credits</h2><div class="setting-row">Found a Weird Beetle <button class="btn" data-action="bug">Write report</button></div>
+      <div class="setting-row"><span>Android installation<small>Install Emótsii on your home screen.</small></span><button class="btn" data-action="install">Install app</button></div>
       <div class="setting-row">Swamp Oath <button class="btn" data-action="privacy">Read privacy note</button></div>
       <p class="muted" style="margin-top:12px">Specimen v1.0.4 · Grown with chaos<br>Emótsii botanical field illustrations.</p></section>
       </div>`;
@@ -359,16 +359,23 @@ import { auth, provider } from "./firebase-config.js";
     feedback(action==='poke');
     switch(action){
       case 'login':
-        signInWithPopup(auth, provider)
+        signIn()
           .then(res => toast(`Welcome to the garden, ${res.user.displayName}!`))
           .catch(err => { console.error(err); toast('Sign-in failed. Check console.'); });
         break;
       case 'logout':
-        signOut(auth)
+        signOutAccount()
           .then(() => toast('Signed out.'))
           .catch(err => console.error(err));
         break;
       case 'tab':tab=v;quoteTab='';hoverMood=-1;settingName='the workbench';close();render();window.scrollTo(0,0);break;
+      case 'install':{
+        if(window.EmotsiiInstall?.installed()){toast('Emótsii is already installed.');break;}
+        Promise.resolve(window.EmotsiiInstall?.request()).then(shown=>{
+          if(!shown)modal('Install Emótsii','<p>In Chrome on Android, open the ⋮ menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Installation requires an HTTPS address.</p>');
+        }).catch(()=>toast('Installation is unavailable in this browser.'));
+        break;
+      }
       case 'poke':{
         say('poke');b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');break;
       }
@@ -457,6 +464,6 @@ import { auth, provider } from "./firebase-config.js";
     const d=new Date(),time=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,mark=today()+time;
     if(data.settings.nudges&&time===data.settings.time&&lastNudge!==mark){lastNudge=mark;toast('Your garden is ready for a check-in.');}
   },15000);
-  onAuthStateChanged(auth,user=>{currentUser=user;render();});
+  observeAccount(user=>{currentUser=user;render();});
   render();
 })();

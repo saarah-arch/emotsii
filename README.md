@@ -8,6 +8,20 @@ Install Node.js 18 or later, then run `node server.js` in this folder. Open `htt
 
 Run the automated checks with `node --test app.test.cjs` or `npm test`.
 
+## Android installation
+
+Emótsii is a Progressive Web App. Run `node build-pwa.js` to create the static `dist/` folder, then publish its contents on an HTTPS static host. Keep the files together at the same URL path.
+
+1. Open the hosted HTTPS address in Chrome on Android.
+2. Choose **Install app** from Tinker or Chrome’s **⋮ → Install app** menu.
+3. Open Emótsii from the home screen. After the first successful online load, its app shell is available offline.
+
+The desktop preview at `127.0.0.1` refers to the desktop itself. An Android device needs the hosted HTTPS address. The app is a PWA and does not produce an APK.
+
+Journal data is local to each browser/device and origin. Use **Tinker → Seed Vault → Export JSON** and import the backup on Android to transfer existing stories and recordings. Optional online sign-in requires a connection. Microphone access requires browser permission.
+
+When releasing changed app files, increment `CACHE` in `service-worker.js` before rebuilding so installed clients receive the new shell.
+
 ## Using the garden
 
 - In **Terrarium**, open a specimen to see its nested story packets. Select + to create a draft and open its unique stationery. Add stamps or a five-second recording.

@@ -13,6 +13,13 @@ const files = {
   '/visual-overhaul.css': ['visual-overhaul.css', 'text/css; charset=utf-8'],
   '/artifacts.js': ['artifacts.js', 'text/javascript; charset=utf-8'],
   '/mascot-rotation.js': ['mascot-rotation.js', 'text/javascript; charset=utf-8'],
+  '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json'],
+  '/service-worker.js': ['service-worker.js', 'text/javascript; charset=utf-8'],
+  '/pwa.js': ['pwa.js', 'text/javascript; charset=utf-8'],
+  '/account-loader.js': ['account-loader.js', 'text/javascript; charset=utf-8'],
+  '/icon-192.png': ['icon-192.png', 'image/png'],
+  '/icon-512.png': ['icon-512.png', 'image/png'],
+  '/icon-maskable-512.png': ['icon-maskable-512.png', 'image/png'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/firebase-config.js': ['firebase-config.js', 'text/javascript; charset=utf-8'],
   '/mask.svg': ['mask.svg', 'image/svg+xml']

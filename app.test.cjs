@@ -16,7 +16,7 @@ function fixture(){
     createElement(){return {className:'',innerHTML:'',setAttribute(){},remove(){}};},
     addEventListener(type,fn){listeners[type]=fn;}};
   const context=vm.createContext({document,crypto:webcrypto,console,
-    onAuthStateChanged:(_auth,callback)=>callback(null),auth:null,
+    observeAccount:callback=>callback(null),
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     navigator:{},window:{scrollTo(){}},setInterval(){},setTimeout(){},clearTimeout(){}});
   for(const file of ['art.js','dialogue-bank.js','artifacts.js','mascot-rotation.js','app.js']){
