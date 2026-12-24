@@ -1,8 +1,10 @@
 import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
+import { track, records, applyRecord, syncJournal } from "./journal-sync.js";
+import { readVault, writeVault } from "./local-vault.js";
 
 (() => {
   'use strict';
-  let currentUser = null;
+  let currentUser = null, activeUid=null, syncStatus='Device only', syncTimer, syncing=false, syncAgain=false;
 
   const moods = [
     ['Main Character Energy','Confidence / Empowerment','gold'],
@@ -38,15 +40,123 @@ import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
   const today = () => iso(new Date());
   const monthName = (y,m) => new Date(y,m,1).toLocaleDateString(undefined,{month:'long'});
   const defaults = {nudges:false,time:'20:00',tone:'Sassy Toad',ambient:0,soundscape:'Rain',sfx:false,pokeSfx:true,haptic:false,reduce:false,favorites:[0,1,4,6,14,18],companion:'Toad',hat:'None',surface:'mood',texture:'stone'};
-  const key='mossbound-journal-v1';
-  let data={entries:[],drafts:[],settings:{...defaults}};
-  try {const saved=JSON.parse(localStorage.getItem(key));if(saved && Array.isArray(saved.entries))data={entries:saved.entries,drafts:Array.isArray(saved.drafts)?saved.drafts:[],settings:{...defaults,...saved.settings}};}catch(e){}
+  const guestKey='mossbound-journal-v1', profileKey='emotsii-active-profile';
+  function readLocal(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback;}catch(e){return fallback;}}
+  function writeLocal(k,value){try{localStorage.setItem(k,JSON.stringify(value));return true;}catch(e){return false;}}
+  const accountKey=uid=>'emotsii-account-'+encodeURIComponent(uid);
+  function loadJournal(k){
+    const saved=readLocal(k,{});
+    return {entries:Array.isArray(saved.entries)?saved.entries:[],drafts:Array.isArray(saved.drafts)?saved.drafts:[],settings:{...defaults,...saved.settings}};
+  }
+  const cachedProfile=readLocal(profileKey,null);
+  if(cachedProfile?.uid){activeUid=cachedProfile.uid;currentUser={...cachedProfile,cached:true};syncStatus='Waiting for connection';}
+  let key=activeUid?accountKey(activeUid):guestKey;
+  let data=loadJournal(key),syncMeta=readLocal(key+':sync',{}),accountReady=false;
+  const vaultKeys=new Set();
+  async function restoreOverflow(k){
+    if(!readLocal(k,{}).overflow)return;
+    try{
+      const saved=await readVault(k);
+      if(key===k&&saved){data={entries:saved.data.entries||[],drafts:saved.data.drafts||[],settings:{...defaults,...saved.data.settings}};syncMeta=saved.meta||{};}
+    }catch(error){toast('Could not open the local journal vault.');}
+  }
   let tab='Terrarium', view='month', year=new Date().getFullYear(), month=new Date().getMonth(), zoom=1, editing=null, recorder=null, stream=null, audioContext=null, ambientNode=null, lastNudge='', lastComment=null;
   let quoteText='',quoteTab='',hoverMood=-1,settingName='the workbench',sliderTimer;
   const app=document.getElementById('app'), overlay=document.getElementById('overlay');
 
 
-  function persist(){try{localStorage.setItem(key,JSON.stringify(data));return true;}catch(e){toast('Storage is full. Export a backup before adding more audio.');return false;}}
+  function saveLocal(){
+    const queueVault=()=>{
+      const k=key;vaultKeys.add(k);
+      writeVault(k,{data,meta:syncMeta}).then(()=>{
+        // Replace the large localStorage value only after the vault write succeeds.
+        if(!writeLocal(k,{overflow:true}))toast('Could not mark the local journal vault.');
+        else try{localStorage.removeItem(k+':sync');}catch(e){}
+      }).catch(()=>toast('Local storage is full. Export a backup to keep your changes.'));
+      return true;
+    };
+    if(vaultKeys.has(key)||readLocal(key,{}).overflow||!writeLocal(key,data))return queueVault();
+    if(activeUid&&!writeLocal(key+':sync',syncMeta))return queueVault();
+    return true;
+  }
+  function persist(){
+    if(activeUid)track(data,syncMeta);
+    const ok=saveLocal();if(ok&&activeUid)scheduleSync();return ok;
+  }
+  function scheduleSync(){
+    if(!activeUid||!accountReady)return;
+    clearTimeout(syncTimer);syncTimer=setTimeout(runSync,700);
+  }
+  function syncLabel(status){
+    syncStatus=status;
+    const el=document.getElementById('cloud-status');if(el)el.textContent=status;
+  }
+  async function runSync(){
+    if(!activeUid||!accountReady)return;
+    if(syncing){syncAgain=true;return;}
+    if(!navigator.onLine){syncLabel('Offline · changes saved on this device');return;}
+    const uid=activeUid;let received=false;syncing=true;syncLabel('Syncing…');
+    try{
+      await syncJournal(uid,()=>activeUid===uid?records(data,syncMeta):[],record=>{
+        if(activeUid===uid&&applyRecord(data,syncMeta,record))received=true;
+      });
+      if(activeUid===uid){
+        // Seed settings for a new account after the first cloud read.
+        const hadSettings=!!syncMeta.settings;
+        if(!hadSettings)track(data,syncMeta);
+        if(received||!hadSettings){saveLocal();if(!editing)render();}
+        syncLabel('Synced with Google account');
+        if(!hadSettings)syncAgain=true;
+      }
+    }catch(error){
+      if(received&&activeUid===uid){saveLocal();if(!editing)render();}
+      if(activeUid===uid)syncLabel(error?.code==='permission-denied'?'Firestore access denied · check project rules':'Sync unavailable · saved on this device');
+    }finally{
+      syncing=false;if(syncAgain){syncAgain=false;scheduleSync();}
+    }
+  }
+  function switchJournal(user){
+    const uid=user?.uid||null;
+    if(uid===activeUid){currentUser=user;return;}
+    clearTimeout(syncTimer);close();activeUid=uid;currentUser=user;accountReady=false;
+    key=uid?accountKey(uid):guestKey;data=loadJournal(key);syncMeta=readLocal(key+':sync',{});
+    if(uid)writeLocal(profileKey,{uid,displayName:user.displayName||'Gardener',email:user.email||''});
+    else{try{localStorage.removeItem(profileKey);}catch(e){}}
+    lastComment=null;quoteText='';quoteTab='';syncLabel(uid?'Connecting to Firestore…':'Device only');
+  }
+  async function offerGuestImport(uid){
+    const guest=readLocal(guestKey,{}).overflow?(await readVault(guestKey))?.data||loadJournal(guestKey):loadJournal(guestKey);
+    if(activeUid!==uid)return;
+    const decisionKey='emotsii-guest-choice-'+encodeURIComponent(uid);
+    if((!guest.entries.length&&!guest.drafts.length)||readLocal(decisionKey,false))return;
+    modal('Bring your device journal?',`<p>This device has ${guest.entries.length} stories and ${guest.drafts.length} drafts. Copy them to this Google account so they can sync across devices?</p>
+      <p class="muted" style="margin-top:8px">The original device-only journal will remain available when signed out.</p>
+      <div class="actions" style="margin-top:14px"><button class="btn primary" id="guest-copy">Copy to account</button><button class="btn" id="guest-keep">Keep separate</button></div>`);
+    document.getElementById('guest-keep').onclick=()=>{writeLocal(decisionKey,true);close();};
+    document.getElementById('guest-copy').onclick=()=>{
+      if(activeUid!==uid)return;
+      for(const kind of ['entries','drafts'])for(const original of guest[kind]){
+        const existing=data[kind].find(e=>e.id===original.id);
+        if(!existing)data[kind].push(original);
+        else if(JSON.stringify(existing)!==JSON.stringify(original))data[kind].push({...original,id:crypto.randomUUID()});
+      }
+      writeLocal(decisionKey,true);persist();close();render();toast('Device stories copied to this account.');
+    };
+  }
+  async function handleAccount(user,info={}){
+    if(info.unavailable){accountReady=false;syncLabel(activeUid?'Waiting for connection':'Device only');return;}
+    if(user&&readLocal('emotsii-signed-out',false)){
+      signOutAccount().then(()=>{try{localStorage.removeItem('emotsii-signed-out');}catch(e){}}).catch(()=>{});
+      return;
+    }
+    switchJournal(user);
+    if(readLocal(key,{}).overflow)await restoreOverflow(key);
+    if(activeUid!==(user?.uid||null))return;
+    accountReady=!!user;
+    if(user){currentUser=user;writeLocal(profileKey,{uid:user.uid,displayName:user.displayName||'Gardener',email:user.email||''});syncLabel('Connecting to Firestore…');}
+    render();
+    if(user){offerGuestImport(user.uid).catch(()=>{});scheduleSync();}
+  }
   let toastTimer;
   function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000);}
   function feedback(poke=false){
@@ -163,6 +273,7 @@ import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
       <label class="setting-row">Writing surface ${options('surface',['mood','fixed'])}</label>
       <label class="setting-row">Fixed texture ${options('texture',['stone','sad','fire','gold'])}</label></section>
       <section class="panel setting-panel"><h2>Seed Vault</h2>
+      <div class="setting-row"><span>Google account sync<small id="cloud-status">${esc(syncStatus)}</small></span><button class="btn" data-action="sync">${activeUid?'Sync now':'Sign in'}</button></div>
       <div class="setting-row"><span>Local backup<small>Includes attached audio.</small></span><button class="btn" data-action="backup">Export JSON</button></div>
       <div class="setting-row">Restore backup <button class="btn" data-action="import">Import JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
       <div class="setting-row">Poster & time-lapse <button class="btn" data-action="studio">Open studio</button></div>
@@ -309,7 +420,7 @@ import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
     }draw();
   }
   function wipe(){
-    modal('Compost everything',`<p>This permanently removes all stories, recordings, and preferences from this browser. Export a backup first if you want to keep them.</p><div class="actions" style="margin-top:15px"><button class="btn danger" id="wipe-next">Continue</button><button class="btn" data-action="close">Cancel</button></div>`);
+      modal('Compost everything',`<p>This permanently removes all stories, recordings, and preferences from this browser.${activeUid?' Deletions will also sync to your Google account.':''} Export a backup first if you want to keep them.</p><div class="actions" style="margin-top:15px"><button class="btn danger" id="wipe-next">Continue</button><button class="btn" data-action="close">Cancel</button></div>`);
     document.getElementById('wipe-next').onclick=()=>{
       modal('Final compost confirmation',`<label for="wipe-word">Type COMPOST to erase all local data.</label><input type="text" id="wipe-word" style="width:100%;margin:10px 0"><button class="btn danger" id="wipe-confirm" disabled>Erase data</button>`);
       const input=document.getElementById('wipe-word'),b=document.getElementById('wipe-confirm');input.oninput=()=>b.disabled=input.value!=='COMPOST';
@@ -359,15 +470,25 @@ import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
     feedback(action==='poke');
     switch(action){
       case 'login':
+          try{localStorage.removeItem('emotsii-signed-out');}catch(e){}
         signIn()
           .then(res => toast(`Welcome to the garden, ${res.user.displayName}!`))
           .catch(err => { console.error(err); toast('Sign-in failed. Check console.'); });
         break;
       case 'logout':
+          if(!navigator.onLine){
+            writeLocal('emotsii-signed-out',true);switchJournal(null);
+            restoreOverflow(key).then(render);toast('Signed out on this device.');break;
+          }
         signOutAccount()
           .then(() => toast('Signed out.'))
           .catch(err => console.error(err));
         break;
+        case 'sync':
+          if(activeUid&&accountReady)runSync();
+          else if(activeUid)toast('Reconnect to verify your account before syncing.');
+          else toast('Use Sign in to connect your Google account.');
+          break;
       case 'tab':tab=v;quoteTab='';hoverMood=-1;settingName='the workbench';close();render();window.scrollTo(0,0);break;
       case 'install':{
         if(window.EmotsiiInstall?.installed()){toast('Emótsii is already installed.');break;}
@@ -413,7 +534,7 @@ import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
       case 'studio':tab='Sanity Audit';render();window.scrollTo(0,0);break;
       case 'poster':poster();break;
       case 'timelapse':timelapse();break;
-      case 'privacy':modal('The Swamp Oath','<p>Your stories and recordings are stored in this browser on this device. Optional sign-in uses Firebase. Exported backups contain your entries and audio. Clearing browser data may remove your journal.</p>');break;
+        case 'privacy':modal('The Swamp Oath','<p>Signed-out journals stay on this device. When you sign in, your account journal, recordings, and preferences sync to Firestore under your Google account. Device-only stories are copied only if you choose to import them. Exported backups contain your entries and audio.</p>');break;
       case 'bug':modal('Found a Weird Beetle',`<label for="bug-text" class="muted">Describe what happened. Copy your report to share it with the app maintainer.</label><textarea id="bug-text" rows="5" style="width:100%;margin:10px 0"></textarea><button class="btn primary" id="copy-bug">Copy report</button>`);document.getElementById('copy-bug').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('bug-text').value);toast('Report copied.');close();}catch(e){toast('Copy is unavailable. Select the report text to copy it.');}};break;
     }
   });
@@ -464,6 +585,12 @@ import { observeAccount, signIn, signOutAccount } from "./account-loader.js";
     const d=new Date(),time=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,mark=today()+time;
     if(data.settings.nudges&&time===data.settings.time&&lastNudge!==mark){lastNudge=mark;toast('Your garden is ready for a check-in.');}
   },15000);
-  observeAccount(user=>{currentUser=user;render();});
-  render();
+  async function boot(){
+    if(readLocal(key,{}).overflow)await restoreOverflow(key);
+    observeAccount(handleAccount);render();
+  }
+  boot();
+  window.addEventListener?.('online',()=>observeAccount(handleAccount));
+  window.addEventListener?.('offline',()=>syncLabel(activeUid?'Offline · changes saved on this device':'Device only'));
+  setInterval(()=>{if(activeUid&&accountReady&&navigator.onLine)runSync();},30000);
 })();

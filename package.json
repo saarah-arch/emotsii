@@ -5,7 +5,7 @@
   "description": "A whimsical botanical emotion journal",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test app.test.cjs pwa.test.cjs",
+    "test": "node --test app.test.cjs pwa.test.cjs journal-sync.test.cjs",
     "build": "node build-pwa.js"
   }
 }

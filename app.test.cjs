@@ -19,8 +19,8 @@ function fixture(){
     observeAccount:callback=>callback(null),
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     navigator:{},window:{scrollTo(){}},setInterval(){},setTimeout(){},clearTimeout(){}});
-  for(const file of ['art.js','dialogue-bank.js','artifacts.js','mascot-rotation.js','app.js']){
-    const source=fs.readFileSync(file,'utf8').replace(/^import .*;\r?\n/gm,'');
+  for(const file of ['art.js','dialogue-bank.js','artifacts.js','mascot-rotation.js','journal-sync.js','local-vault.js','app.js']){
+    const source=fs.readFileSync(file,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/^export /gm,'');
     vm.runInContext(source,context,{filename:file});
   }
   function click(action,value){listeners.click({target:{closest:()=>({dataset:{action,value},classList:{add(){},remove(){}},offsetWidth:60})}});}

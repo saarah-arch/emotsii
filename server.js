@@ -17,6 +17,8 @@ const files = {
   '/service-worker.js': ['service-worker.js', 'text/javascript; charset=utf-8'],
   '/pwa.js': ['pwa.js', 'text/javascript; charset=utf-8'],
   '/account-loader.js': ['account-loader.js', 'text/javascript; charset=utf-8'],
+  '/journal-sync.js': ['journal-sync.js', 'text/javascript; charset=utf-8'],
+  '/local-vault.js': ['local-vault.js', 'text/javascript; charset=utf-8'],
   '/icon-192.png': ['icon-192.png', 'image/png'],
   '/icon-512.png': ['icon-512.png', 'image/png'],
   '/icon-maskable-512.png': ['icon-maskable-512.png', 'image/png'],

@@ -1,5 +1,5 @@
 // The existing optional online account integration is loaded separately from the offline journal.
-let accountModule;
+let accountModule,stopObserver;
 function loadAccount(){
   if(!accountModule)accountModule=Promise.all([
     import('https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js'),
@@ -8,8 +8,9 @@ function loadAccount(){
   return accountModule;
 }
 export function observeAccount(callback){
-  if(!navigator.onLine){callback(null);return;}
-  loadAccount().then(({sdk,auth})=>sdk.onAuthStateChanged(auth,callback)).catch(()=>callback(null));
+  if(stopObserver){stopObserver();stopObserver=null;}
+  if(!navigator.onLine){callback(null,{unavailable:true});return;}
+  loadAccount().then(({sdk,auth})=>{stopObserver=sdk.onAuthStateChanged(auth,callback);}).catch(()=>callback(null,{unavailable:true}));
 }
 export async function signIn(){
   const {sdk,auth,provider}=await loadAccount();

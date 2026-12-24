@@ -1,9 +1,9 @@
 /* Increment the version when shipping changes to the app shell. */
-const CACHE='emotsii-shell-v1';
+const CACHE='emotsii-shell-v3';
 const SHELL=[
   './','./index.html','./manifest.webmanifest','./style.css','./writing-styles.css',
   './visual-overhaul.css','./art.js','./dialogue-bank.js','./artifacts.js',
-  './mascot-rotation.js','./app.js','./account-loader.js','./pwa.js',
+  './mascot-rotation.js','./app.js','./account-loader.js','./journal-sync.js','./local-vault.js','./pwa.js',
   './emotsii-rainbow.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png'
 ];
 self.addEventListener('install',event=>{

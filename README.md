@@ -18,7 +18,18 @@ Emótsii is a Progressive Web App. Run `node build-pwa.js` to create the static 
 
 The desktop preview at `127.0.0.1` refers to the desktop itself. An Android device needs the hosted HTTPS address. The app is a PWA and does not produce an APK.
 
-Journal data is local to each browser/device and origin. Use **Tinker → Seed Vault → Export JSON** and import the backup on Android to transfer existing stories and recordings. Optional online sign-in requires a connection. Microphone access requires browser permission.
+## Firebase account sync
+
+Signed-in journals, drafts, recordings, and preferences sync to `users/{uid}/journalRecords` in Firestore. The app keeps a local copy for offline use and retries on reconnect and periodically while open. Edits and deletions are merged per record, with the newest version winning. Signed-out journals remain separate. On first sign-in, the app asks whether to copy existing device-only stories into that account.
+
+To activate cloud sync in your Firebase project:
+
+1. Enable **Cloud Firestore** in the Firebase console. Keep Google sign-in enabled in Authentication and authorize the HTTPS app domain.
+2. Review `firestore.rules`. It permits access only to the signed-in owner’s `users/{uid}` documents. If your project already has rules, merge the relevant rule into them before deploying.
+3. Deploy the reviewed rules with the Firebase CLI, for example `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID`.
+4. Rebuild with `node build-pwa.js` and host `dist/` over HTTPS. Sign in on both devices with the same Google account. Tinker’s **Seed Vault** shows sync status and offers **Sync now**.
+
+The app has not deployed Firebase rules or enabled services in your project. Until Firestore and the rules are configured, sync reports an error and keeps the local copy. Microphone access requires browser permission.
 
 When releasing changed app files, increment `CACHE` in `service-worker.js` before rebuilding so installed clients receive the new shell.
 
@@ -42,7 +53,7 @@ The stationery styles use fonts available on the device, with local fallback fon
 
 ## Browser notes
 
-Stories and recordings are saved in browser storage on the current device. Backups include recordings. Clearing browser data can remove the journal, and storage capacity varies by browser.
+Stories and recordings are saved in browser storage on the current device, with IndexedDB overflow for larger journals. Backups include recordings. Clearing browser data can remove local copies, and storage capacity varies by browser.
 
 Microphone recording requires browser permission. Audio, vibration, and video export depend on browser support. Daily nudges appear while the app is open. The web version does not provide device biometric app locking or automatic cloud synchronization. A downloaded backup can be stored in a cloud folder manually. Optional sign-in uses the existing Firebase integration. The dialogue bank requires no external AI service.
 
